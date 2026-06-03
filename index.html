@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Green Corner Plant Shop</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="#home" class="nav-logo">🌿 Green Corner</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#plants">Plants</a></li>
+        <li><a href="#care-tips">Care Tips</a></li>
+        <li><a href="#visit">Visit Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ── Hero ── -->
+    <section id="home" class="hero">
+      <div class="hero-leaves" aria-hidden="true">
+        <span class="leaf leaf-1">🌿</span>
+        <span class="leaf leaf-2">🍃</span>
+        <span class="leaf leaf-3">🌱</span>
+        <span class="leaf leaf-4">🍀</span>
+        <span class="leaf leaf-5">🌿</span>
+      </div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Welcome to</p>
+        <h1 class="hero-title">Green Corner<br /><em>Plant Shop</em></h1>
+        <p class="hero-tagline">Houseplants for every home — even yours.</p>
+        <a href="#plants" class="btn btn-primary">Browse Our Plants</a>
+      </div>
+    </section>
+
+    <!-- ── About ── -->
+    <section id="about" class="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text">
+            <span class="section-label">Our Story</span>
+            <h2>A little shop with a lot of green.</h2>
+            <p>Green Corner Plant Shop is a small, family-run neighbourhood store tucked right here in the community. We believe everyone deserves a little greenery in their life — even people who have accidentally killed every plant they've ever owned.</p>
+            <p>We specialise in helping <strong>beginners</strong> find easy-to-care-for plants that actually thrive in real homes. No intimidating Latin names, no judgment — just honest advice and great plants.</p>
+            <p>Stop by and we'll help you find the perfect match.</p>
+          </div>
+          <div class="about-badges">
+            <div class="badge">🪴<span>Beginner Friendly</span></div>
+            <div class="badge">🏡<span>Local &amp; Independent</span></div>
+            <div class="badge">💬<span>Free Advice</span></div>
+            <div class="badge">🌎<span>Pet-Safe Options</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Featured Plants ── -->
+    <section id="plants" class="plants">
+      <div class="container">
+        <span class="section-label">What's In Store</span>
+        <h2>Featured Plants</h2>
+        <p class="section-sub">Hand-picked favourites for every skill level.</p>
+        <div class="plant-grid">
+
+          <article class="plant-card">
+            <div class="plant-icon">🐍</div>
+            <div class="plant-body">
+              <span class="difficulty easy">Easy</span>
+              <h3>Snake Plant</h3>
+              <p>Thrives on neglect. Perfect for low-light spaces and forgetful waterers. Nearly impossible to kill.</p>
+              <div class="plant-footer">
+                <span class="price">$18</span>
+                <a href="#visit" class="btn btn-sm">In Store</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="plant-card">
+            <div class="plant-icon">💚</div>
+            <div class="plant-body">
+              <span class="difficulty easy">Easy</span>
+              <h3>Pothos</h3>
+              <p>A classic trailing vine that looks gorgeous on shelves. Tolerates low light and irregular watering.</p>
+              <div class="plant-footer">
+                <span class="price">$14</span>
+                <a href="#visit" class="btn btn-sm">In Store</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="plant-card">
+            <div class="plant-icon">🌿</div>
+            <div class="plant-body">
+              <span class="difficulty medium">Medium</span>
+              <h3>Monstera</h3>
+              <p>The iconic Swiss cheese plant. Big, bold leaves that make a statement in any bright room.</p>
+              <div class="plant-footer">
+                <span class="price">$32</span>
+                <a href="#visit" class="btn btn-sm">In Store</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="plant-card">
+            <div class="plant-icon">🌳</div>
+            <div class="plant-body">
+              <span class="difficulty advanced">Advanced</span>
+              <h3>Fiddle Leaf Fig</h3>
+              <p>A showstopper for those ready for a challenge. Needs consistent light and a steady hand with watering.</p>
+              <div class="plant-footer">
+                <span class="price">$45</span>
+                <a href="#visit" class="btn btn-sm">In Store</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Care Tips ── -->
+    <section id="care-tips" class="care-tips">
+      <div class="container">
+        <span class="section-label">Keep Them Happy</span>
+        <h2>Beginner Plant Care Tips</h2>
+        <p class="section-sub">A few simple rules go a long way.</p>
+        <div class="tips-grid">
+
+          <div class="tip-card">
+            <div class="tip-icon">💧</div>
+            <h3>Don't Overwater</h3>
+            <p>More plants die from too much water than too little. Check the soil — if it still feels damp an inch down, wait another day or two before watering.</p>
+          </div>
+
+          <div class="tip-card">
+            <div class="tip-icon">☀️</div>
+            <h3>Match Light to Plant</h3>
+            <p>Every plant has a light preference. A sun-lover on a dark shelf, or a shade-lover in a south window, will both struggle. Read the label and place accordingly.</p>
+          </div>
+
+          <div class="tip-card">
+            <div class="tip-icon">🪣</div>
+            <h3>Use Pots with Drainage</h3>
+            <p>Pots without drainage holes trap water at the roots and cause rot. Always use a pot with at least one hole, or place a layer of gravel at the bottom.</p>
+          </div>
+
+          <div class="tip-card">
+            <div class="tip-icon">🔄</div>
+            <h3>Rotate Regularly</h3>
+            <p>Give your plant a quarter turn every week or two so all sides get equal light. This keeps growth even and prevents leaning.</p>
+          </div>
+
+          <div class="tip-card">
+            <div class="tip-icon">👁️</div>
+            <h3>Check the Leaves</h3>
+            <p>Yellow leaves often mean overwatering. Brown crispy tips usually mean too little humidity or water. Your plant is always telling you something — learn to listen.</p>
+          </div>
+
+          <div class="tip-card">
+            <div class="tip-icon">🌡️</div>
+            <h3>Avoid Cold Drafts</h3>
+            <p>Most houseplants hate sudden temperature changes. Keep them away from drafty windows in winter and air conditioning vents in summer.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Visit Us + Contact ── -->
+    <section id="visit" class="visit">
+      <div class="container">
+        <span class="section-label">Come Say Hi</span>
+        <h2>Visit Us</h2>
+        <div class="visit-grid">
+
+          <div class="visit-info">
+            <div class="info-block">
+              <h3>📍 Find Us</h3>
+              <address>
+                128 Maple Street<br />
+                Toronto, ON
+              </address>
+            </div>
+            <div class="info-block">
+              <h3>🕐 Hours</h3>
+              <ul class="hours-list">
+                <li><span>Monday – Friday</span><span>10:00 AM – 6:00 PM</span></li>
+                <li><span>Saturday</span><span>10:00 AM – 5:00 PM</span></li>
+                <li><span>Sunday</span><span>Closed</span></li>
+              </ul>
+            </div>
+            <div class="info-block">
+              <h3>📞 Get in Touch</h3>
+              <p><a href="tel:4165550198">416-555-0198</a></p>
+              <p><a href="mailto:hello@greencornershop.ca">hello@greencornershop.ca</a></p>
+            </div>
+          </div>
+
+          <div class="contact-form-wrap">
+            <h3>Send Us a Message</h3>
+            <form class="contact-form" id="contactForm" novalidate>
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Jane Smith" required />
+
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Ask us anything about plants…" required></textarea>
+
+              <button type="submit" class="btn btn-primary">Send Message</button>
+              <p class="form-success" id="formSuccess" aria-live="polite"></p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="site-footer">
+    <p>© 2025 Green Corner Plant Shop &nbsp;·&nbsp; 128 Maple Street, Toronto, ON &nbsp;·&nbsp; Made with 🌿</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

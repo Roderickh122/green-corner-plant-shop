@@ -1,0 +1,623 @@
+/* ============================================================
+   Green Corner Plant Shop — style.css
+   Aesthetic: warm earthy tones, organic textures, cosy local
+   ============================================================ */
+
+/* ── CSS Variables ── */
+:root {
+  --clr-soil:       #3b2f1e;   /* deep brown – headings / dark text */
+  --clr-moss:       #4a6741;   /* forest green – primary accent */
+  --clr-sage:       #7a9e6d;   /* sage – secondary accent */
+  --clr-sprout:     #b5cc8e;   /* light green – highlights */
+  --clr-cream:      #f7f3ec;   /* warm off-white – page bg */
+  --clr-linen:      #ede8df;   /* slightly darker cream – section bg */
+  --clr-parchment:  #d9d0bf;   /* muted tan – borders / dividers */
+  --clr-rust:       #c0622b;   /* terracotta – advanced badge */
+  --clr-gold:       #c89a2e;   /* warm gold – medium badge / prices */
+  --clr-text:       #3d352a;   /* main body text */
+  --clr-muted:      #7a6e5f;   /* secondary text */
+
+  --font-display:  'Playfair Display', Georgia, serif;
+  --font-body:     'Lato', 'Helvetica Neue', sans-serif;
+
+  --radius-sm:  6px;
+  --radius-md:  14px;
+  --radius-lg:  24px;
+  --shadow:     0 4px 20px rgba(59, 47, 30, 0.10);
+  --shadow-lg:  0 8px 40px rgba(59, 47, 30, 0.15);
+
+  --max-w: 1120px;
+  --spacing: clamp(48px, 8vw, 96px);
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--clr-cream);
+  color: var(--clr-text);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+address { font-style: normal; }
+ul { list-style: none; }
+
+/* ── Container ── */
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 48px);
+}
+
+/* ── Section Labels ── */
+.section-label {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--clr-sage);
+  margin-bottom: 10px;
+}
+
+/* ── Section Headings ── */
+section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  font-weight: 600;
+  color: var(--clr-soil);
+  margin-bottom: 12px;
+}
+
+.section-sub {
+  color: var(--clr-muted);
+  font-size: 1.05rem;
+  margin-bottom: 44px;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  border: none;
+}
+
+.btn-primary {
+  background-color: var(--clr-moss);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: var(--clr-soil);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(74, 103, 65, 0.35);
+}
+
+.btn-sm {
+  padding: 8px 18px;
+  font-size: 0.82rem;
+  background-color: var(--clr-linen);
+  color: var(--clr-moss);
+  border: 2px solid var(--clr-sprout);
+}
+
+.btn-sm:hover {
+  background-color: var(--clr-sprout);
+  color: var(--clr-soil);
+}
+
+/* ──────────────────────────────────────────
+   NAVIGATION
+────────────────────────────────────────── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(247, 243, 236, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--clr-parchment);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 18px clamp(20px, 5vw, 48px);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--clr-soil);
+  letter-spacing: -0.01em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+}
+
+.nav-links a {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--clr-muted);
+  position: relative;
+  transition: color 0.15s;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--clr-moss);
+  transition: width 0.2s ease;
+}
+
+.nav-links a:hover { color: var(--clr-moss); }
+.nav-links a:hover::after { width: 100%; }
+
+/* Hamburger (hidden on desktop) */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--clr-soil);
+}
+
+/* ──────────────────────────────────────────
+   HERO
+────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 40%, rgba(181, 204, 142, 0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 70%, rgba(122, 158, 109, 0.20) 0%, transparent 55%),
+    var(--clr-cream);
+  padding: var(--spacing) 20px;
+}
+
+/* Decorative floating emoji leaves */
+.hero-leaves { position: absolute; inset: 0; pointer-events: none; }
+.leaf {
+  position: absolute;
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  opacity: 0.25;
+  animation: floatLeaf 8s ease-in-out infinite;
+}
+.leaf-1 { top: 12%; left:  8%; animation-delay: 0s;   font-size: 2.5rem; }
+.leaf-2 { top: 25%; right: 10%; animation-delay: 1.5s; font-size: 2rem; }
+.leaf-3 { bottom: 20%; left: 15%; animation-delay: 3s;   font-size: 1.8rem; }
+.leaf-4 { bottom: 30%; right: 8%; animation-delay: 2s;  font-size: 2.2rem; }
+.leaf-5 { top: 55%; left: 45%; animation-delay: 4s;    font-size: 1.5rem; }
+
+@keyframes floatLeaf {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%       { transform: translateY(-18px) rotate(8deg); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+}
+
+.hero-eyebrow {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--clr-sage);
+  margin-bottom: 14px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 8vw, 5.5rem);
+  font-weight: 600;
+  color: var(--clr-soil);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--clr-moss);
+}
+
+.hero-tagline {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: var(--clr-muted);
+  margin-bottom: 36px;
+  font-weight: 300;
+}
+
+/* ──────────────────────────────────────────
+   ABOUT
+────────────────────────────────────────── */
+.about {
+  padding: var(--spacing) 0;
+  background: var(--clr-linen);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.about-text h2 {
+  margin-top: 8px;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  color: var(--clr-muted);
+  margin-bottom: 16px;
+}
+
+.about-text p strong { color: var(--clr-moss); }
+
+.about-badges {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.badge {
+  background: var(--clr-cream);
+  border: 1px solid var(--clr-parchment);
+  border-radius: var(--radius-md);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 2rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+
+.badge:hover { transform: translateY(-4px); }
+
+.badge span {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--clr-soil);
+}
+
+/* ──────────────────────────────────────────
+   FEATURED PLANTS
+────────────────────────────────────────── */
+.plants {
+  padding: var(--spacing) 0;
+  background: var(--clr-cream);
+}
+
+.plant-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.plant-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  border: 1px solid var(--clr-parchment);
+}
+
+.plant-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.plant-icon {
+  background: var(--clr-linen);
+  font-size: 3.5rem;
+  text-align: center;
+  padding: 32px 20px;
+  line-height: 1;
+}
+
+.plant-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Difficulty badges */
+.difficulty {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 50px;
+  margin-bottom: 10px;
+  width: fit-content;
+}
+
+.difficulty.easy     { background: #e0f0d6; color: #3a6b2e; }
+.difficulty.medium   { background: #fef3cd; color: #8a6200; }
+.difficulty.advanced { background: #fde8dd; color: #a03a10; }
+
+.plant-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--clr-soil);
+  margin-bottom: 8px;
+}
+
+.plant-body p {
+  font-size: 0.9rem;
+  color: var(--clr-muted);
+  line-height: 1.6;
+  flex: 1;
+  margin-bottom: 16px;
+}
+
+.plant-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--clr-moss);
+}
+
+/* ──────────────────────────────────────────
+   CARE TIPS
+────────────────────────────────────────── */
+.care-tips {
+  padding: var(--spacing) 0;
+  background: var(--clr-linen);
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.tip-card {
+  background: var(--clr-cream);
+  border-radius: var(--radius-md);
+  padding: 30px 26px;
+  border: 1px solid var(--clr-parchment);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+
+.tip-card:hover { transform: translateY(-4px); }
+
+.tip-icon {
+  font-size: 2rem;
+  margin-bottom: 14px;
+}
+
+.tip-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--clr-soil);
+  margin-bottom: 10px;
+}
+
+.tip-card p {
+  font-size: 0.9rem;
+  color: var(--clr-muted);
+  line-height: 1.65;
+}
+
+/* ──────────────────────────────────────────
+   VISIT US
+────────────────────────────────────────── */
+.visit {
+  padding: var(--spacing) 0;
+  background: var(--clr-cream);
+}
+
+.visit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.visit-info { display: flex; flex-direction: column; gap: 32px; }
+
+.info-block h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--clr-soil);
+  margin-bottom: 10px;
+}
+
+.info-block address,
+.info-block p,
+.info-block a {
+  font-size: 0.95rem;
+  color: var(--clr-muted);
+  line-height: 1.8;
+}
+
+.info-block a:hover { color: var(--clr-moss); text-decoration: underline; }
+
+.hours-list { display: flex; flex-direction: column; gap: 6px; }
+
+.hours-list li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.92rem;
+  color: var(--clr-muted);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--clr-parchment);
+}
+
+.hours-list li:last-child { border-bottom: none; }
+
+/* Contact Form */
+.contact-form-wrap {
+  background: var(--clr-linen);
+  border: 1px solid var(--clr-parchment);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+}
+
+.contact-form-wrap h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--clr-soil);
+  margin-bottom: 24px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-form label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clr-soil);
+  margin-bottom: -8px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid var(--clr-parchment);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--clr-text);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--clr-sage);
+  box-shadow: 0 0 0 3px rgba(122, 158, 109, 0.20);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder { color: var(--clr-parchment); }
+
+.contact-form .btn-primary { width: 100%; justify-content: center; }
+
+.form-success {
+  text-align: center;
+  color: var(--clr-moss);
+  font-weight: 700;
+  font-size: 0.92rem;
+  min-height: 1.4em;
+}
+
+/* ──────────────────────────────────────────
+   FOOTER
+────────────────────────────────────────── */
+.site-footer {
+  background: var(--clr-soil);
+  color: var(--clr-parchment);
+  text-align: center;
+  padding: 28px 20px;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+}
+
+/* ──────────────────────────────────────────
+   RESPONSIVE — Tablet (≤ 900px)
+────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .plant-grid  { grid-template-columns: repeat(2, 1fr); }
+  .tips-grid   { grid-template-columns: repeat(2, 1fr); }
+  .about-grid  { grid-template-columns: 1fr; gap: 40px; }
+  .visit-grid  { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* ──────────────────────────────────────────
+   RESPONSIVE — Mobile (≤ 600px)
+────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .plant-grid { grid-template-columns: 1fr; }
+  .tips-grid  { grid-template-columns: 1fr; }
+  .about-badges { grid-template-columns: 1fr 1fr; }
+
+  /* Mobile nav */
+  .nav-toggle { display: block; }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--clr-cream);
+    border-bottom: 1px solid var(--clr-parchment);
+    padding: 12px 0;
+  }
+
+  .nav-links.open { display: flex; }
+
+  .nav-links li a {
+    display: block;
+    padding: 12px 24px;
+  }
+
+  .nav-links a::after { display: none; }
+
+  .contact-form-wrap { padding: 24px 20px; }
+}
